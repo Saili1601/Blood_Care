@@ -1,0 +1,16 @@
+[2025-12-11 07:51:46] ERROR: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'contact_phone' in 'field list'
+REQUEST_URI: /bloodcare-api/get_blood_requests_debug.php?city=mumbai&group=B-
+GET: {"city":"mumbai","group":"B-"}
+
+[2025-12-11 07:59:01] ERROR: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'contact_phone' in 'field list'
+REQUEST_URI: /bloodcare-api/get_blood_requests.php?city=mumbai&group=B-
+GET: {"city":"mumbai","group":"B-"}
+
+[2025-12-11 07:59:39] ERROR: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'contact_phone' in 'field list'
+REQUEST_URI: /bloodcare-api/get_blood_requests.php?city=mumbai&group=O%2B
+GET: {"city":"mumbai","group":"O+"}
+
+[2025-12-11 07:59:39] ERROR: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'contact_phone' in 'field list'
+REQUEST_URI: /bloodcare-api/get_blood_requests.php?city=mumbai&group=O%2B
+GET: {"city":"mumbai","group":"O+"}
+

@@ -1,0 +1,888 @@
+/* ------------------------------
+   RESET + BASE
+--------------------------------*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Segoe UI", Roboto, sans-serif;
+  background-color: #f8f9fa;
+  line-height: 1.6;
+  color: #333;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+section {
+  scroll-margin-top: 80px;
+}
+
+/* ------------------------------
+   HOME HERO
+--------------------------------*/
+.home-hero {
+  min-height: calc(100vh - 70px);
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  color: white;
+  padding: 4rem 0;
+  background: radial-gradient(circle at top left, #ffcccc 0%, transparent 45%),
+    radial-gradient(circle at bottom right, #ff7373 0%, transparent 55%),
+    linear-gradient(135deg, #b00000, #ff3131);
+}
+
+.home-hero::before,
+.home-hero::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.25;
+  filter: blur(3px);
+  animation: blobFloat 12s ease-in-out infinite alternate;
+}
+
+.home-hero::before {
+  width: 350px;
+  height: 350px;
+  background: #ffffff;
+  top: -80px;
+  right: -60px;
+}
+
+.home-hero::after {
+  width: 220px;
+  height: 220px;
+  background: #7a0000;
+  bottom: -50px;
+  left: -40px;
+}
+
+.home-hero .container {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-text h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.hero-text p {
+  max-width: 480px;
+  font-size: 1.05rem;
+}
+
+.hero-img-wrapper img {
+  max-height: 440px;
+  object-fit: cover;
+  border-radius: 24px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+/* hero buttons */
+.hero-text .btn-lg {
+  padding: 0.8rem 1.8rem;
+  border-radius: 999px;
+}
+
+.btn-outline-light {
+  border: 2px solid #fff;
+}
+
+.btn-outline-light:hover {
+  background: #fff !important;
+  color: #b00000 !important;
+}
+
+.text-light-50 {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* ------------------------------
+   REVEAL (AnimatedSection)
+--------------------------------*/
+.reveal-section {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* simple load animations */
+.animate-slide-up {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: slideUp 0.9s ease-out forwards;
+}
+
+.animate-float {
+  animation: floatAnimation 4s ease-in-out infinite;
+}
+
+/* ------------------------------
+   CARDS
+--------------------------------*/
+.stat-card,
+.info-card {
+  background: #ffffff;
+  padding: 1.4rem;
+  border-radius: 14px;
+  text-align: left;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+}
+
+.stat-card:hover,
+.info-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.12);
+}
+
+.stat-card h3 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+/* ------------------------------
+   NAVBAR
+--------------------------------*/
+.blood-navbar {
+  font-size: 0.9rem;
+  letter-spacing: 0.03em;
+}
+
+.blood-navbar .navbar-brand {
+  font-size: 1.2rem;
+}
+
+.logo-drop {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ffdfdf, #b00000);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  color: #fff;
+}
+
+.blood-navbar .nav-link {
+  text-transform: uppercase;
+  font-weight: 500;
+  margin: 0 0.4rem;
+}
+
+.blood-navbar .nav-link.active {
+  color: #b00000 !important;
+}
+
+.blood-navbar .btn-outline-dark {
+  border-width: 2px;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+
+/* ------------------------------
+   FOOTER
+--------------------------------*/
+.footer {
+  background: #ffffff;
+  border-top: 1px solid #e4e4e4;
+}
+
+/* ------------------------------
+   TABLES
+--------------------------------*/
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table th {
+  background: #b00000;
+  color: #fff;
+  padding: 8px;
+}
+
+table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #e1e1e1;
+}
+
+/* ------------------------------
+   KEYFRAMES
+--------------------------------*/
+@keyframes slideUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatAnimation {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes blobFloat {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  100% {
+    transform: translate3d(25px, -25px, 0) scale(1.09);
+  }
+}
+
+/* ------------------------------
+   RESPONSIVE
+--------------------------------*/
+@media (max-width: 768px) {
+  .home-hero {
+    text-align: center;
+  }
+
+  .hero-text h1 {
+    font-size: 2.3rem;
+  }
+
+  .hero-text p {
+    margin: 0 auto;
+  }
+}
+
+/* ===== OUR IMPACT SECTION ===== */
+.impact-section {
+  padding: 4rem 0;
+  background: linear-gradient(135deg, #8b0000, #b00000, #ff3131);
+  color: #fff;
+}
+
+.impact-card {
+  padding: 1.5rem 1rem;
+}
+
+.impact-number {
+  font-size: 2.4rem;
+  font-weight: 700;
+}
+
+.impact-label {
+  font-size: 0.95rem;
+}
+
+/* ===== TESTIMONIAL SECTION ===== */
+.testimonial-section {
+  background-color: #fff;
+}
+
+.testimonial-quote {
+  max-width: 720px;
+  font-size: 1.1rem;
+}
+
+.testimonial-name {
+  font-weight: 600;
+  color: #b00000;
+}
+
+.testimonial-role {
+  margin-top: -4px;
+}
+
+.testimonial-nav {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  font-size: 1.4rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== SUPPORT PAGE ===== */
+
+/* HERO */
+.support-hero {
+  position: relative;
+  min-height: 60vh;
+  background-image: url("/images/support-hero.jpg");
+  /* put any red-toned image here */
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+}
+
+.support-hero-overlay {
+  background: linear-gradient(135deg,
+      rgba(139, 0, 0, 0.92),
+      rgba(176, 0, 0, 0.9));
+  width: 100%;
+  height: 100%;
+  padding: 4rem 0;
+}
+
+.support-hero h1 {
+  font-size: 2.8rem;
+  font-weight: 700;
+}
+
+/* HOW YOUR SUPPORT IS USED */
+.support-uses-section {
+  background-color: #ffe6e6;
+}
+
+.support-checklist {
+  list-style: none;
+  padding-left: 0;
+}
+
+.support-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-bottom: 0.8rem;
+  font-size: 0.98rem;
+}
+
+.support-checklist li span {
+  color: #b00000;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+/* Video placeholder */
+.support-video-placeholder {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #b00000;
+  position: relative;
+}
+
+.support-video-inner {
+  padding-top: 56.25%;
+  /* 16:9 ratio */
+  position: relative;
+  background-image: linear-gradient(135deg,
+      rgba(255, 255, 255, 0.2),
+      rgba(0, 0, 0, 0.4));
+}
+
+.support-play-circle {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin: auto;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  font-size: 2rem;
+  color: #fff;
+}
+
+/* HOW CAN YOU DONATE */
+/* ===== HOW CAN YOU DONATE (Support page) ===== */
+.donation-methods-section {
+  background-color: #8b0000;
+  /* deep red, like screenshot */
+  color: #fff;
+  padding: 3.5rem 0 4.5rem;
+}
+
+.donation-methods-section .container {
+  max-width: 1200px;
+}
+
+/* Make both donation cards equal height */
+.donation-cards {
+  display: flex;
+  gap: 2rem;
+  align-items: stretch;
+}
+
+.donation-box {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+/* ===========================
+   SUPPORT PAGE STYLES
+=========================== */
+
+.support-page {
+  background: #f7dede;
+  min-height: 100vh;
+}
+
+/* Top Heading Section */
+.support-hero {
+  text-align: center;
+  padding: 3rem 1rem;
+  background: #a00000;
+  color: white;
+}
+
+.support-hero h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.8rem;
+}
+
+/* Donation Container */
+.donation-section {
+  padding: 4rem 2rem;
+}
+
+.donation-cards {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  max-width: 1200px;
+  margin: auto;
+  flex-wrap: wrap;
+}
+
+/* Card Style */
+.donation-box {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  flex: 1;
+  min-width: 300px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 0 18px rgba(0, 0, 0, 0.08);
+}
+
+.donation-box h3 {
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: #7a0000;
+}
+
+.donation-box p {
+  margin-bottom: 0.5rem;
+}
+
+/* Buttons */
+.primary-btn {
+  width: 100%;
+  background: #d72638;
+  color: white;
+  border: none;
+  padding: 12px;
+  font-size: 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.primary-btn:hover {
+  background: #b61d2b;
+}
+
+.outline-btn {
+  width: 100%;
+  border: 2px solid #d72638;
+  color: #d72638;
+  background: none;
+  padding: 12px;
+  font-size: 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.outline-btn:hover {
+  background: #d72638;
+  color: white;
+}
+
+/* Responsive Fix */
+@media (max-width: 768px) {
+  .donation-cards {
+    flex-direction: column;
+  }
+}
+
+/* ========== SUPPORT PAGE ========== */
+
+.support-page {
+  background: #f8f9fa;
+}
+
+/* 1. HERO BANNER */
+.support-hero-banner {
+  position: relative;
+  min-height: 60vh;
+  background-image: url("/images/support-hero.jpg");
+  /* change if needed */
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+}
+
+.support-hero-overlay {
+  background: linear-gradient(135deg,
+      rgba(139, 0, 0, 0.92),
+      rgba(176, 0, 0, 0.9));
+  width: 100%;
+  height: 100%;
+  padding: 4rem 0;
+}
+
+.support-hero-banner h1 {
+  font-size: 2.8rem;
+  font-weight: 700;
+}
+
+.hero-btn {
+  max-width: 260px;
+}
+
+/* 2. EACH RUPEE WE RECEIVE SECTION */
+.support-uses-section {
+  background-color: #ffe6e6;
+}
+
+.support-checklist {
+  list-style: none;
+  padding-left: 0;
+}
+
+.support-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-bottom: 0.8rem;
+  font-size: 0.98rem;
+}
+
+.support-checklist li span {
+  color: #b00000;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+/* IMAGE FIX FOR SUPPORT PAGE */
+.support-image-wrapper {
+  width: 100%;
+  height: 350px;
+  /* Adjust height if needed */
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  background: #fff;
+}
+
+.support-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Makes it always look perfect */
+  object-position: center;
+  /* Centers the best part of image */
+  border-radius: 12px;
+}
+
+/* Make responsive */
+@media (max-width: 768px) {
+  .support-image-wrapper {
+    height: 220px;
+  }
+}
+
+/* 3. HOW CAN YOU DONATE SECTION */
+.donation-section {
+  background-color: #8b0000;
+  padding: 3.5rem 0 4.5rem;
+}
+
+.donation-section .container {
+  max-width: 1200px;
+}
+
+.donation-subtitle {
+  max-width: 900px;
+  margin: 0 auto 3rem;
+  font-size: 0.95rem;
+}
+
+/* Cards row */
+.donation-cards {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+
+/* Card */
+.donation-box {
+  background: #ffffff;
+  border-radius: 0;
+  padding: 3rem 3.5rem;
+  box-shadow: none;
+  flex: 1;
+  min-width: 320px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+}
+
+.donation-box h3 {
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+  color: #222;
+}
+
+/* Buttons shared */
+.primary-btn,
+.outline-btn {
+  width: 100%;
+  padding: 0.7rem 2.5rem;
+  font-size: 1rem;
+  border-radius: 0;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+/* Red filled button */
+.primary-btn {
+  background: #d72638;
+  border: 2px solid #d72638;
+  color: #ffffff;
+}
+
+.primary-btn:hover {
+  background: #b61d2b;
+  border-color: #b61d2b;
+}
+
+/* Outline button */
+.outline-btn {
+  background: transparent;
+  border: 2px solid #d72638;
+  color: #d72638;
+}
+
+.outline-btn:hover {
+  background: #d72638;
+  color: #ffffff;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .support-hero-banner h1 {
+    font-size: 2.2rem;
+  }
+
+  .donation-box {
+    padding: 2.2rem 1.8rem;
+  }
+}
+
+/* HERO BACKGROUND SECTION FOR SUPPORT PAGE */
+.support-hero {
+  position: relative;
+  width: 100%;
+  height: 450px;
+  /* Adjust height based on preference */
+  background-image: url("/images/support-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  padding: 20px;
+}
+
+/* RED OVERLAY FOR READABILITY */
+.support-hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(120, 0, 0, 0.55);
+  /* transparent red overlay */
+  backdrop-filter: blur(2px);
+}
+
+/* ACTUAL CONTENT */
+.support-hero-content {
+  position: relative;
+  text-align: center;
+  max-width: 700px;
+  padding: 10px;
+}
+
+.support-hero-content h1 {
+  font-size: 42px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.support-hero-content p {
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+/* DONATE BUTTON */
+.donate-btn {
+  background: #d90429;
+  border: none;
+  padding: 14px 25px;
+  border-radius: 6px;
+  font-size: 18px;
+  color: white;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: 0.3s ease;
+}
+
+.donate-btn:hover {
+  background: #b10320;
+  transform: scale(1.05);
+}
+
+.secure-note {
+  margin-top: 10px;
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .support-hero {
+    height: 350px;
+  }
+
+  .support-hero-content h1 {
+    font-size: 28px;
+  }
+}
+html {
+  scroll-behavior: smooth;
+}
+
+.footer-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.footer-link:hover {
+  text-decoration: underline;
+}
+.map-container {
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+/* ===== Contact Page Map ===== */
+.map-container {
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+/* ===== Floating WhatsApp Button ===== */
+.whatsapp-float {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  z-index: 999;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.whatsapp-float:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* Our Impact section */
+
+.impact-section {
+  background: linear-gradient(90deg, #a80000, #ff3030);
+  color: #fff;
+}
+
+.impact-number {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.impact-label {
+  font-size: 1.1rem;
+}
+
+.impact-stat {
+  min-height: 90px;
+  /* keeps layout from jumping while counting */
+}
+
+.impact-note {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.95rem;
+}
+.organize-page .partner-logo-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 12px 18px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.organize-page .partner-logo {
+  max-height: 50px;
+  object-fit: contain;
+}

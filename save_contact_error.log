@@ -1,0 +1,6 @@
+[2025-12-10 08:40:22] ERROR: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'user_id' in 'field list'
+Request JSON: {"name":"saili ","email":"saili@gmail.com","message":"hj","user_id":1764959518231}
+
+[2025-12-10 08:45:42] ERROR: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'user_id' in 'field list'
+Request JSON: {"name":"saili ","email":"saili@gmail.com","message":"hj","user_id":1764959518231}
+
